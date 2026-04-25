@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbearia Recife — O Estilo que Você Merece</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #121212;
+      --gold: #D4AF37;
+      --text: #FFFFFF;
+      --card-bg: #1e1e1e;
+      --input-bg: #2a2a2a;
+      --border: #333333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 0;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(18,18,18,0.95) 0%, rgba(18,18,18,1) 100%),
+                  url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23121212" width="100" height="100"/><path d="M0 50 Q25 30 50 50 T100 50" fill="none" stroke="%23D4AF37" stroke-width="0.5" opacity="0.15"/></svg>');
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(212,175,55,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      color: var(--gold);
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--gold);
+      color: var(--bg);
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 1rem 2.5rem;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: transparent;
+      color: var(--gold);
+    }
+
+    /* ===== SERVIÇOS ===== */
+    .services {
+      background-color: var(--bg);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--gold);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(212,175,55,0.12);
+      border-color: rgba(212,175,55,0.3);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .price {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.4rem 1.2rem;
+      border-radius: 20px;
+    }
+
+    /* ===== AGENDAMENTO ===== */
+    .booking {
+      background-color: #0d0d0d;
+    }
+
+    .booking-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.5rem 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      color: var(--gold);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background-color: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255,255,255,0.35);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background-color: #25D366;
+      color: #fff;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border: 2px solid #25D366;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: transparent;
+      color: #25D366;
+    }
+
+    /* ===== CONTATO / INFO ===== */
+    .info {
+      background-color: var(--bg);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      text-align: center;
+    }
+
+    .info-item h3 {
+      color: var(--gold);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-item p {
+      color: rgba(255,255,255,0.8);
+      line-height: 1.8;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background-color: #0a0a0a;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 480px) {
+      .container {
+        padding: 3rem 0;
+      }
+
+      .hero-content {
+        padding: 1.5rem;
+      }
+
+      .booking-form {
+        padding: 1.8rem 1.2rem;
+      }
+
+      .card {
+        padding: 2rem 1.2rem;
+      }
+    }
+
+    /* Animação suave de entrada */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content fade-in">
+      <h1>Barbearia Recife</h1>
+      <p class="subtitle">O Estilo que Você Merece na Madalena</p>
+      <a href="#agendamento" class="btn-primary">Agendar Horário</a>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="services container" id="servicos">
+    <h2 class="section-title fade-in">Nossos Serviços</h2>
+    <div class="cards-grid">
+      <div class="card fade-in">
+        <div class="card-icon">✂️</div>
+        <h3>Corte de Cabelo</h3>
+        <p>Corte profissional com acabamento impecável e estilo personalizado.</p>
+        <span class="price">A partir de R$ 70,00</span>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🧔</div>
+        <h3>Barba</h3>
+        <p>Modelagem, alinhamento e tratamento completo para sua barba.</p>
+        <span class="price">R$ 60,00</span>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">💈</div>
+        <h3>Cabelo + Barba</h3>
+        <p>O combo completo para quem quer sair renovado e estiloso.</p>
+        <span class="price">R$ 120,00</span>
+        </div>
+      <div class="card fade-in">
+            <div class="card-icon">✂️</div>
+            <h3>Sobrancelha</h3>
+            <p>Design profissional para valorizar o rosto.</p>
+            <span class="price">R$ 30,00</span>
+        </div>
+      <div class="card fade-in">
+            <div class="card-icon">💆‍♂️</div>
+            <h3>Limpeza de Pele</h3>
+            <p>Design profissional para valorizar o rosto.</p>
+            <span class="price">R$ 65,00</span>
+        </div>
+  </section>
+
+  <!-- AGENDAMENTO -->
+  <section class="booking container" id="agendamento">
+    <h2 class="section-title fade-in">Agendamento via WhatsApp</h2>
+    <form class="booking-form fade-in" id="whatsappForm">
+      <div class="form-group">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+      </div>
+      <div class="form-group">
+        <label for="whatsapp">WhatsApp</label>
+        <input type="tel" id="whatsapp" name="whatsapp" placeholder="(81) 99999-9999" required>
+      </div>
+      <div class="form-group">
+        <label for="servico">Serviço</label>
+        <select id="servico" name="servico" required>
+          <option value="" disabled selected>Selecione um serviço</option>
+          <option value="Sobrancelha">Design de Sobrancelha (R$ 30)</option>
+          <option value="Limpeza">Limpeza de Pele (R$ 65)</option>
+          <option value="Pigmentacao">Pigmentação de Barba (R$ 40)</option>
+          <option value="Corte de Cabelo">Corte de Cabelo</option>
+          <option value="Barba">Barba</option>
+          <option value="Cabelo + Barba">Cabelo + Barba</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="datahora">Data e Hora</label>
+        <input type="datetime-local" id="datahora" name="datahora" required>
+      </div>
+      <button type="submit" class="btn-submit">Enviar pelo WhatsApp</button>
+      <div style="text-align: center; margin-top: 15px;">
+    <p style="color: #888; font-size: 0.8em; margin-bottom: 5px;">Já é cliente VIP?</p>
+    <a href="https://agendamentos.bestbarbers.app/barbershop/barbeariarecife" 
+       target="_blank" 
+       style="color: #d4af37; text-decoration: none; font-weight: bold; font-size: 0.9em;">
+       Agende pelo App Oficial →
+    </a>
+</div>
+    </form>
+  </section>
+
+  <!-- INFORMAÇÕES -->
+  <section class="info container" id="contato">
+    <h2 class="section-title fade-in">Informações</h2>
+    <div class="info-grid">
+      <div class="info-item fade-in">
+        <h3>📍 Endereço</h3>
+        <p>Rua Dr. Arthur Gonçalves, 142<br>Madalena, Recife - PE</p>
+      </div>
+      <div class="info-item fade-in">
+        <h3>🕒 Horários</h3>
+        <p>
+          Segunda a Sexta: 10:00 – 20:00<br>
+          Sábado: 09:30 – 18:00<br>
+          Domingo: Fechado
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; <span id="year"></span> Barbearia Recife. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    // Ano dinâmico no footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Envio de formulário para WhatsApp
+document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Número oficial da Barbearia Recife
+    const phoneNumber = "558132047136"; 
+
+    const nome = document.getElementById('nome').value;
+    const whatsapp = document.getElementById('whatsapp').value;
+    const servico = document.getElementById('servico').value;
+    const dataHora = document.getElementById('dataHora').value;
+
+    const message = `Olá! Gostaria de agendar um serviço na Barbearia Recife:%0A%0A` +
+                    `*Nome:* ${nome}%0A` +
+                    `*WhatsApp:* ${whatsapp}%0A` +
+                    `*Serviço:* ${servico}%0A` +
+                    `*Data/Hora:* ${dataHora}`;
+
+    window.open(`https://api.whatsapp.com/send?phone=${phoneNumber}&text=${message}`, '_blank');
+});
+
+    // Animação de entrada ao scroll
+    const fadeElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeElements.forEach(el => observer.observe(el));
+
+    // Formulário WhatsApp
+    document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      const servico = document.getElementById('servico').value;
+      const dataHora = document.getElementById('datahora').value;
+
+      if (!nome || !whatsapp || !servico || !dataHora) {
+        alert('Por favor, preencha todos os campos.');
+        return;
+      }
+
+      // Formata a data/hora para exibição amigável
+      const dataObj = new Date(dataHora);
+      const dataFormatada = dataObj.toLocaleDateString('pt-BR');
+      const horaFormatada = dataObj.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+      const mensagem = `Olá! Gostaria de agendar um horário na Barbearia Recife.%0A%0A` +
+        `*Nome:* ${nome}%0A` +
+        `*WhatsApp:* ${whatsapp}%0A` +
+        `*Serviço:* ${servico}%0A` +
+        `*Data:* ${dataFormatada}%0A` +
+        `*Hora:* ${horaFormatada}%0A%0A` +
+        `Aguardo confirmação. Obrigado!`;
+
+      // Substitua pelo número da barbearia com DDI + DDD
+      const numeroBarbearia = '5581999999999'; // <-- ALTERE PARA O NÚMERO REAL
+
+      const url = `https://wa.me/${numeroBarbearia}?text=${mensagem}`;
+      window.open(url, '_blank');
+    });
+  </script>
+</body>
+</html>
+
